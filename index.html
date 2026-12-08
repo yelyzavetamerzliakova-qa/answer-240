@@ -1,0 +1,863 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer / 240 — Your answer matters.</title>
+
+<style>
+:root {
+  --paper: #f0efec;
+  --ink: #171717;
+  --grey: #aaa9a6;
+  --muted: #595959;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  width: 81.2%;
+  margin: auto;
+  padding: 43px 0 52px;
+}
+
+h1, h2, p {
+  margin: 0;
+  font-weight: normal;
+}
+
+a, button { color: inherit; }
+
+a { text-decoration: none; }
+
+a:hover, button:hover {
+  text-decoration: underline;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  color: #999;
+  cursor: default;
+}
+
+.banner {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.hero {
+  font-size: 14.85vw;
+  line-height: .91;
+  letter-spacing: -.062em;
+  margin-left: -.035em;
+  white-space: nowrap;
+}
+
+.hero sup {
+  font-size: .23em;
+  vertical-align: top;
+  letter-spacing: 0;
+  position: relative;
+  top: .34em;
+  margin-left: .23em;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 38px 20px;
+  margin-top: 8vw;
+  font-size: 1.56vw;
+  line-height: 1.28;
+}
+
+.intro-copy {
+  grid-column: 2 / 7;
+  max-width: 32ch;
+}
+
+.intro-count {
+  grid-column: 9 / 13;
+  color: var(--muted);
+}
+
+.intro-action {
+  grid-column: 6 / 13;
+  font-size: 2.65vw;
+}
+
+.under {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: .12em;
+}
+
+.field { margin-top: 10vw; }
+
+.description {
+  width: 75%;
+  max-width: 1060px;
+  color: var(--grey);
+  font-size: 1.88vw;
+  line-height: 1.17;
+  letter-spacing: -.025em;
+}
+
+.description p + p { text-indent: 2.4em; }
+
+.description.full { color: var(--ink); }
+
+.field-meta {
+  margin-top: 36px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.contrast {
+  margin-top: 18px;
+  font-size: 18px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 9vw;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+}
+
+footer p { max-width: 410px; }
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  font-size: 21px;
+}
+
+.topbar span:nth-child(2) { text-align: center; }
+.topbar span:last-child { text-align: right; }
+
+.draw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5%;
+  margin: 65px 3% 55px;
+}
+
+.draw-item {
+  font-size: 4.7vw;
+  line-height: .98;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+
+.draw-item sup {
+  font-size: .22em;
+  letter-spacing: 0;
+}
+
+.rejected {
+  color: var(--grey);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.selected {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.draw-controls {
+  max-width: 580px;
+  margin: auto;
+  text-align: center;
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.consent {
+  display: flex;
+  gap: 12px;
+  text-align: left;
+}
+
+.consent input {
+  appearance: none;
+  cursor: pointer;
+  min-width: 24px;
+  height: 25px;
+  margin: 0;
+  font: inherit;
+}
+
+.consent input:before { content: '[ ]'; }
+.consent input:checked:before { content: '[×]'; }
+
+.consent a { text-decoration: underline; }
+
+.draw-action {
+  margin-top: 22px;
+  font-size: 34px;
+}
+
+.status {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+.draw-note {
+  max-width: 830px;
+  text-align: center;
+  margin: 75px auto 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.progress {
+  height: 1px;
+  background: #ccc;
+  margin-top: 18px;
+  position: relative;
+}
+
+.progress span {
+  position: absolute;
+  height: 3px;
+  top: -1px;
+  background: var(--ink);
+}
+
+.question-title {
+  font-size: 7vw;
+  letter-spacing: -.055em;
+  line-height: .98;
+  margin: 70px 0 65px;
+}
+
+.between {
+  display: block;
+  font-size: .42em;
+  color: var(--muted);
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px 12px;
+  margin-bottom: 20px;
+}
+
+.rating {
+  font-size: 2.5vw;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rating.active {
+  text-decoration: underline;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 45px;
+  font-size: 30px;
+}
+
+.reading {
+  max-width: 800px;
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.reading h1 {
+  font-size: 6vw;
+  letter-spacing: -.05em;
+  line-height: 1;
+  margin: 70px 0 40px;
+}
+
+.reading h2 { margin: 30px 0 8px; }
+.reading p + p { margin-top: 15px; }
+
+.done-title {
+  font-size: 13vw;
+  line-height: .95;
+  letter-spacing: -.06em;
+  margin: 80px 0 45px;
+}
+
+@media (max-width: 850px) {
+  main { width: 88%; padding-top: 28px; }
+  .hero { font-size: 14.2vw; }
+  .intro {
+    grid-template-columns: 1fr 1fr;
+    font-size: 19px;
+  }
+  .intro-copy, .intro-count { grid-column: auto; }
+  .intro-action {
+    grid-column: 1 / -1;
+    font-size: 28px;
+  }
+  .description { width: 100%; font-size: 23px; }
+  .question-grid { grid-template-columns: 1fr; gap: 25px; }
+  .question-title { font-size: 10vw; }
+  .rating { font-size: 26px; }
+  .topbar { font-size: 15px; }
+  .reading { font-size: 20px; }
+  .reading h1 { font-size: 10vw; }
+}
+
+@media (max-width: 480px) {
+  .intro { grid-template-columns: 1fr; }
+  .draw-grid { grid-template-columns: 1fr; gap: 5px; }
+  .draw-item { font-size: 8vw; }
+  .scale { grid-template-columns: repeat(4, 1fr); }
+  .topbar { font-size: 12px; }
+  .banner { font-size: 12px; }
+  .description { font-size: 21px; }
+  .draw-controls { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+<main id="app"></main>
+
+<script>
+const WORDS = [
+  "Love", "Sadness", "Fear", "Loneliness",
+  "Desire", "Shame", "War", "Economic situation",
+  "Religion", "Politics", "Money", "Power",
+  "Warm carpets", "Concrete", "Open windows",
+  "Public transport", "Artificial light",
+  "Unwashed dishes", "Death", "Time",
+  "Memory", "Childhood", "Freedom", "Home"
+];
+
+// All 12 questionnaires, with 23 distinct pairs each.
+const PAIR_CODES = [
+"15-22 01-24 04-09 05-16 19-24 02-18 11-13 05-07 02-14 04-08 03-22 16-21 13-17 07-23 15-17 01-06 10-21 14-20 10-12 20-23 03-19 09-12 06-08",
+"06-10 02-11 18-22 20-21 11-14 02-17 04-10 06-09 05-20 07-12 13-19 17-18 07-21 09-24 04-16 05-23 03-08 01-03 08-24 01-15 15-19 12-16 13-22",
+"04-07 06-07 18-19 02-19 05-14 12-20 09-15 11-22 11-17 14-17 02-22 21-23 16-24 03-10 08-13 01-13 04-20 01-18 05-21 12-23 06-16 03-09 08-15",
+"06-20 03-07 09-13 03-16 06-23 04-23 07-24 12-21 10-13 20-24 08-18 17-19 17-22 14-21 09-18 11-19 05-12 14-22 10-15 01-02 01-11 04-05 02-08",
+"07-13 23-24 16-18 15-20 09-11 19-22 04-21 10-18 05-24 04-12 14-19 05-06 02-09 06-21 08-11 03-20 13-16 03-23 08-17 02-10 07-15 12-14 01-22",
+"21-24 12-24 18-20 05-15 15-23 09-17 04-06 13-23 07-18 03-21 01-19 01-14 10-11 10-17 06-12 11-16 08-22 09-22 13-20 02-16 04-14 03-05 08-19",
+"15-21 05-18 11-20 06-24 07-17 01-08 06-14 10-22 16-22 09-19 10-19 03-04 04-24 16-17 02-23 05-13 07-11 18-23 12-15 01-09 03-12 02-20 08-14",
+"02-05 07-19 01-16 04-15 01-10 02-21 08-09 17-23 06-15 03-24 12-13 14-24 05-11 11-23 12-18 07-22 17-20 08-10 09-14 04-13 16-19 18-21 20-22",
+"01-20 06-13 11-12 02-04 09-16 08-16 06-18 05-17 02-12 15-24 22-23 03-15 17-21 19-23 09-10 13-24 07-08 11-21 04-18 01-07 10-14 03-14 19-20",
+"12-17 02-24 10-16 09-20 03-18 06-11 14-16 07-09 04-11 04-17 19-21 18-24 12-22 01-05 21-22 13-15 05-19 01-23 14-15 08-23 02-06 07-10 03-13",
+"02-15 15-18 05-09 01-21 16-20 02-03 06-22 17-24 11-24 13-14 10-20 01-12 04-22 04-19 08-21 06-17 10-23 03-11 13-18 07-14 07-16 05-08 09-23",
+"11-15 02-13 10-24 01-17 14-23 01-04 03-17 08-12 14-18 07-20 08-20 05-22 13-21 03-06 15-16 12-19 11-18 05-10 16-23 02-07 22-24 06-19 09-21"
+];
+
+const questionnaires = PAIR_CODES.map(row =>
+  row.split(" ").map(code => {
+    const [a,b] = code.split("-").map(Number);
+    return {
+      id: "p" + code,
+      a: WORDS[a-1],
+      b: WORDS[b-1]
+    };
+  })
+);
+
+const allPairs = questionnaires.flat();
+
+if (
+  questionnaires.length !== 12 ||
+  questionnaires.some(q => q.length !== 23) ||
+  new Set(allPairs.map(p => p.id)).size !== 276
+) {
+  throw new Error("Invalid questionnaire data");
+}
+
+const app = document.getElementById("app");
+const STORAGE = "answer240-demo-v1";
+
+let state = null;
+
+try {
+  state = JSON.parse(localStorage.getItem(STORAGE));
+} catch {}
+
+let consent = false;
+let contrast = false;
+
+function save() {
+  localStorage.setItem(STORAGE, JSON.stringify(state));
+}
+
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
+
+function shuffle(items) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const banner = `
+<p class="banner">
+[ Test mode — nothing here is collected as research data.
+Responses stay in this browser only. ]
+</p>`;
+
+const description = `
+<p>Good to see you on that page.
+Here we are trying to understand how differently
+we perceive relationships between different words,
+a.k.a. concepts.</p>
+
+<p>We have 276 unique word pairs and 12 versions
+of this questionnaire. One version is randomly
+picked for you, containing 23 pairs.
+Their relationship may be emotional, symbolic,
+experiential, practical or associative.
+There are no correct or incorrect answers.</p>
+
+<p>Participation is voluntary and anonymous.
+The collected responses will be used in a
+'motematical' and artistic research project.</p>
+
+<p>Estimated duration: 3–5 minutes.</p>
+`;
+
+const instagram = `
+<a href="https://www.instagram.com/liza.merzliakova/"
+target="_blank" rel="noopener noreferrer">
+[@liza.merzliakova ↗]</a>`;
+
+function header(middle = "Responses [ 000 / 240 ]",
+right = "Target 15.01.2027") {
+  return `
+  ${banner}
+  <header class="topbar">
+    <a href="#home">Answer / 240</a>
+    <span>${middle}</span>
+    <span>${right}</span>
+  </header>`;
+}
+
+function footer() {
+  return `<footer>
+    <a href="#home">[←] Back to start</a>
+    ${instagram}
+  </footer>`;
+}
+
+function home() {
+  app.innerHTML = `
+    ${banner}
+    <h1 class="hero">
+      Your answer<br>matters.<sup>1</sup>
+    </h1>
+
+    <section class="intro">
+      <p class="intro-copy">
+        I am collecting 240 responses for my research.
+        Every completed questionnaire adds another
+        perspective. You will be assigned one
+        questionnaire at random.
+      </p>
+      <p class="intro-count">
+        Responses [ 000 / 240 ]<br>
+        Target 15.01.2027
+      </p>
+      <div class="intro-action">
+        <a class="under" href="#draw">
+          [→] Choose a questionnaire
+        </a>
+      </div>
+    </section>
+
+    <section class="field" id="field">
+      <div class="description ${contrast ? "full" : ""}">
+        ${description}
+      </div>
+      <p class="field-meta">
+        0 of 240 responses collected.
+        Each response is shown as one mark.
+      </p>
+      <button class="contrast" onclick="toggleContrast()">
+        [${contrast ? "×" : " "}] Read at full contrast
+      </button>
+    </section>
+
+    <footer>
+      <nav>
+        ${instagram}
+        <a href="#about">[+] About the study</a>
+        <a href="#information">[+] Participant information</a>
+        <a href="#field">[+] All answers</a>
+      </nav>
+      <p><sup>1</sup> Each completed questionnaire
+      adds one mark to the field above.</p>
+    </footer>
+  `;
+}
+
+function toggleContrast() {
+  contrast = !contrast;
+  document.querySelector(".description")
+    .classList.toggle("full", contrast);
+  document.querySelector(".contrast").textContent =
+    `[${contrast ? "×" : " "}] Read at full contrast`;
+}
+
+function draw() {
+  app.innerHTML = `
+    ${header()}
+    <section class="draw-grid">
+      ${questionnaires.map((q,i) => `
+        <div class="draw-item ${
+          state ?
+          (state.version === i+1 ? "selected" : "rejected")
+          : ""
+        }">
+          Questionnaire ${pad(i+1)}<sup>${i+1}</sup>
+        </div>
+      `).join("")}
+    </section>
+
+    <section class="draw-controls">
+      <label class="consent">
+        <input type="checkbox"
+          ${state || consent ? "checked" : ""}
+          ${state ? "disabled" : ""}
+          onchange="setConsent(this.checked)">
+        <span>
+          I have read the
+          <a href="#information">participant information</a>
+          and agree to take part.
+        </span>
+      </label>
+
+      ${state ? `
+        <p class="status">
+          [ assigned: Questionnaire ${pad(state.version)} ]
+        </p>
+        <button class="draw-action under" onclick="begin()">
+          [→] ${state.completed ? "View completion" : "Begin"}
+        </button>
+      ` : `
+        <button id="draw-button" class="draw-action under"
+          ${consent ? "" : "disabled"}
+          onclick="assign()">
+          [→] Draw
+        </button>
+        <p class="status" id="draw-status">
+          [ ${consent ? "ready to draw" : "waiting for consent"} ]
+        </p>
+      `}
+    </section>
+
+    <p class="draw-note">
+      <sup>1–12</sup> Twelve versions with different word pairs.
+      One is assigned at random, and refreshing this page
+      keeps the same one.
+    </p>
+
+    ${footer()}
+  `;
+}
+
+function setConsent(value) {
+  consent = value;
+  document.getElementById("draw-button").disabled = !value;
+  document.getElementById("draw-status").textContent =
+    value ? "[ ready to draw ]" : "[ waiting for consent ]";
+}
+
+function assign() {
+  if (!consent || state) return;
+
+  const version = Math.floor(Math.random() * 12) + 1;
+
+  state = {
+    id: crypto.randomUUID(),
+    version: version,
+    pairs: shuffle(questionnaires[version - 1]),
+    index: 0,
+    answers: {},
+    completed: false
+  };
+
+  save();
+  draw();
+}
+
+function begin() {
+  location.hash = state.completed ? "done" : "questionnaire";
+}
+
+function question() {
+  if (!state) return draw();
+  if (state.completed) return done();
+  if (state.index === 23) return review();
+
+  const pair = state.pairs[state.index];
+  const selected = state.answers[pair.id];
+
+  app.innerHTML = `
+    ${header(
+      `[ ${pad(state.index+1)} / 23 ]`,
+      `Questionnaire ${pad(state.version)}`
+    )}
+
+    <div class="progress">
+      <span style="width:${(state.index+1)/23*100}%"></span>
+    </div>
+
+    <h1 class="question-title">
+      ${pair.a}
+      <span class="between">and</span>
+      ${pair.b}
+    </h1>
+
+    <section class="question-grid">
+      <p>
+        ${pad(state.index+1)}<br>
+        How closely related do these concepts feel to you?
+        <br>Choose one.
+      </p>
+
+      <div>
+        <div class="scale">
+          ${Array.from({length:11}, (_,n) => `
+            <button
+              class="rating ${selected === n ? "active" : ""}"
+              aria-pressed="${selected === n}"
+              onclick="rate(${n})">
+              [${selected === n ? "×" : " "}] ${n}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="scale-labels">
+          <span>0 — No relationship</span>
+          <span>10 — Very strong relationship</span>
+        </div>
+
+        <button onclick="rate(null)">
+          [${selected === null ? "×" : " "}] Unable to judge
+        </button>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button onclick="previous()">[←] Back</button>
+      <button class="under"
+        ${selected === undefined ? "disabled" : ""}
+        onclick="next()">
+        [→] ${state.index === 22 ? "Review" : "Next"}
+      </button>
+    </div>
+
+    ${footer()}
+  `;
+}
+
+function rate(value) {
+  state.answers[state.pairs[state.index].id] = value;
+  save();
+  question();
+}
+
+function next() {
+  if (state.answers[state.pairs[state.index].id] === undefined)
+    return;
+
+  state.index++;
+  save();
+  question();
+  window.scrollTo(0,0);
+}
+
+function previous() {
+  if (state.index === 0) {
+    location.hash = "draw";
+    return;
+  }
+  state.index--;
+  save();
+  question();
+  window.scrollTo(0,0);
+}
+
+function review() {
+  app.innerHTML = `
+    ${header("[ 23 / 23 ]",
+    "Questionnaire " + pad(state.version))}
+    <article class="reading">
+      <h1>One last step.</h1>
+      <p>You have answered
+        ${Object.keys(state.answers).length}
+        of 23 word pairs.</p>
+      <p>This is a test. Nothing will be collected
+        as research data.</p>
+      <div class="actions">
+        <button onclick="previous()">[←] Back</button>
+        <button class="under" onclick="submit()">
+          [→] Submit
+        </button>
+      </div>
+    </article>
+    ${footer()}
+  `;
+}
+
+function submit() {
+  if (Object.keys(state.answers).length !== 23) return;
+  state.completed = true;
+  save();
+  location.hash = "done";
+}
+
+function done() {
+  app.innerHTML = `
+    ${header()}
+    <h1 class="done-title">Thank you.</h1>
+    <div class="reading">
+      <p>Your test is complete.</p>
+      <p>No research response or public mark was created.</p>
+      <p><a class="under" href="#field">
+        [→] See all answers
+      </a></p>
+      <p><button onclick="reset()">
+        [+] Start another test
+      </button></p>
+    </div>
+    ${footer()}
+  `;
+}
+
+function reset() {
+  localStorage.removeItem(STORAGE);
+  state = null;
+  consent = false;
+  location.hash = "draw";
+}
+
+function about() {
+  app.innerHTML = `
+    ${header()}
+    <article class="reading">
+      <h1>About the study.</h1>
+      ${description}
+      <h2>Answer / 240</h2>
+      <p>Each completed questionnaire contributes one
+      mark to the field of answers. The marks represent
+      participation, not individual answers.</p>
+      <p>The collected relationships will be explored
+      through mathematical and artistic methods,
+      including three-dimensional representations
+      of human associations.</p>
+    </article>
+    ${footer()}
+  `;
+}
+
+function information() {
+  app.innerHTML = `
+    ${header()}
+    <article class="reading">
+      <h1>Participant information.</h1>
+      <p>This artistic research project explores how
+      people perceive relationships between concepts.</p>
+
+      <h2>What will I do?</h2>
+      <p>You will rate 23 word pairs from 0 to 10.
+      You may select Unable to judge for any pair.
+      It takes approximately 3–5 minutes.
+      Some concepts include war and death.</p>
+
+      <h2>Is participation voluntary?</h2>
+      <p>Yes. You can stop at any point before submission.
+      Participation is intended for adults aged 18 or older.</p>
+
+      <h2>What information is collected?</h2>
+      <p>This is currently a test version.
+      Answers remain in your browser and are not
+      submitted to a research database.</p>
+
+      <h2>Questions</h2>
+      <p>Contact the researcher via ${instagram}.</p>
+      <p><a class="under" href="#draw">
+        [→] Continue to questionnaire
+      </a></p>
+    </article>
+    ${footer()}
+  `;
+}
+
+function render() {
+  switch(location.hash) {
+    case "#draw": draw(); break;
+    case "#questionnaire": question(); break;
+    case "#done":
+      if (state && state.completed) done();
+      else draw();
+      break;
+    case "#about": about(); break;
+    case "#information": information(); break;
+    case "#field":
+      home();
+      document.getElementById("field").scrollIntoView();
+      return;
+    default: home();
+  }
+  window.scrollTo(0,0);
+}
+
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
