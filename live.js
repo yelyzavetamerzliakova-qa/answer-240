@@ -7,7 +7,7 @@
   const KEY = "sb_publishable_Lj4kMIdjiaUwS_xTqjHxGQ_jo9JcYH8";
 
   // Change to true ONLY after successful testing.
-  const LAUNCH = false;
+  const LAUNCH = true;
 
   if (
     !LAUNCH &&
